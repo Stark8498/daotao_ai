@@ -1,0 +1,173 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<!-- ══════════ PHẦN 0 — VÌ SAO ══════════ -->
+
+<section class="slide">
+  <div class="tag">Điều 1 · Dữ liệu đi đâu</div>
+  <div class="b">
+    <h2>Không phải “miễn phí hay trả tiền”. Là <u>hợp đồng với ai</u>.</h2>
+    <table style="margin-top:10px">
+      <tr><th style="width:26%">Bạn đang dùng</th><th style="width:37%">Dữ liệu bạn gõ vào bị gì</th><th>Được đưa gì vào</th></tr>
+      <tr>
+        <td><b>Tài khoản cá nhân<br>(miễn phí)</b><br><small>Tự đăng ký bằng mail riêng</small></td>
+        <td><span class="x">Có thể dùng để huấn luyện mô hình.</span> Có thể <b>có người thật đọc</b>. Có thể lưu <b>nhiều năm</b>.</td>
+        <td class="x">Không gì của công việc.<br>Chỉ kiến thức chung.</td>
+      </tr>
+      <tr>
+        <td><b>Trả phí cá nhân</b><br><small>Bạn tự bỏ tiền nâng cấp</small></td>
+        <td><span class="x">Gần như y hệt bản miễn phí.</span> Trả tiền mua thêm <b>tốc độ và hạn mức</b> — <b>không mua thêm bảo vệ</b>.</td>
+        <td class="x">Không gì của công việc.</td>
+      </tr>
+      <tr>
+        <td><b>Tài khoản công ty cấp</b><br><small>Team / Enterprise, mail @luvina.net</small></td>
+        <td><span class="v">Có hợp đồng ràng buộc</span> nhà cung cấp <b>không được dùng để huấn luyện</b>. Công ty kiểm soát được thời gian lưu.</td>
+        <td class="v">Việc thật — nhưng vẫn còn danh sách cấm ở slide sau.</td>
+      </tr>
+    </table>
+    <div class="ok" style="margin-top:12px">
+      <b>Vì sao khác nhau?</b> Tài khoản cá nhân: hợp đồng là giữa <b>bạn</b> và nhà cung cấp — Luvina không có tên trong đó, không ràng buộc được ai.
+      Tài khoản công ty: hợp đồng là giữa <b>Luvina</b> và nhà cung cấp, có điều khoản bảo vệ dữ liệu. <b>Đó là toàn bộ khác biệt.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 1 · Dữ liệu đi đâu</div>
+  <div class="b">
+    <h2 style="color:var(--luv)">Bẫy lớn nhất: “Tôi trả tiền rồi mà…”</h2>
+    <p class="sub" style="margin-bottom:12px">Đây là hiểu lầm phổ biến nhất, và nó sai với <b>mọi</b> nhà cung cấp.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3>Gói cá nhân đắt tiền vẫn là gói cá nhân</h3>
+        <p>Có gói cá nhân giá <b>200 USD/tháng</b> — đắt gấp 10 lần gói thường. Nó vẫn nằm dưới <b>điều khoản dành cho cá nhân</b>: không có hợp đồng bảo vệ dữ liệu với công ty bạn.</p>
+        <p style="margin-top:8px">Trả nhiều tiền hơn ≠ được bảo vệ hơn. Chỉ là <b>dùng được nhiều hơn</b>.</p>
+      </div>
+      <div class="card r">
+        <h3>“Tắt training” là một cái nút, không phải lời hứa</h3>
+        <p>Trên gói cá nhân, việc không bị huấn luyện phụ thuộc vào <b>một toggle bạn tự bật tắt</b>. Không ai kiểm tra hộ bạn. Bật lại lúc nào cũng được.</p>
+        <p style="margin-top:8px">Trên gói công ty, đó là <b>điều khoản hợp đồng</b> — nhà cung cấp <b>không được phép</b>, dù bạn có bấm gì.</p>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      <b>Và tắt không có hiệu lực hồi tố.</b> Dữ liệu đã vào vòng huấn luyện thì ở lại đó. Bấm tắt hôm nay không gọi lại được cái đã gửi hôm qua.
+    </div>
+    <div class="note" style="margin-top:10px">Nếu bạn đang dùng gói cá nhân cho việc công ty — hãy <b>tự kiểm tra ngay hôm nay</b> xem toggle "cải thiện mô hình" đã tắt chưa. Đừng cho rằng nó mặc định tắt.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 1 · Bằng chứng</div>
+  <div class="b">
+    <h2>Không phải tôi nói. Là chính các hãng nói.</h2>
+    <p class="sub" style="margin-bottom:10px">Bốn hãng ta đang dùng. Bốn gói đắt tiền nhất. Cùng một kết luận.</p>
+    <table>
+      <tr><th style="width:22%">Gói cá nhân đắt tiền</th><th style="width:14%">Giá</th><th>Thực chất</th></tr>
+      <tr><td><b>Claude Max</b></td><td>200 USD/th</td><td>Điều khoản <b>cá nhân</b>. Huấn luyện phụ thuộc toggle bạn tự bật tắt. <b>Không có hợp đồng bảo vệ dữ liệu.</b></td></tr>
+      <tr><td><b>ChatGPT Pro</b></td><td>200 USD/th</td><td>Điều khoản <b>cá nhân</b>. Huấn luyện <b>mặc định BẬT</b> — bạn phải tự tắt.</td></tr>
+      <tr><td><b>Google AI Ultra</b></td><td>Trả phí</td><td>Điều khoản <b>cá nhân</b>. Bị huấn luyện, và <span class="x">có người thật đọc</span> để đánh giá chất lượng.</td></tr>
+      <tr><td><b>Copilot Pro / Max</b></td><td>Trả phí</td><td class="x"><b>Từ 24/04/2026: mặc định huấn luyện trên code của bạn</b> — gồm cả "code snippets và ngữ cảnh xung quanh".</td></tr>
+    </table>
+    <div class="warn" style="margin-top:14px">
+      <b>Copilot đổi luật cách đây 3 tháng, và mặc định là BẬT.</b> Nếu bạn đang dùng Copilot bản cá nhân trên code dự án và chưa bao giờ vào tắt — code đó đã đi rồi. <b>Kiểm tra hôm nay.</b>
+    </div>
+    <p class="big" style="margin-top:12px;color:var(--luv)">Tiền mua <b>năng lực</b>. Hợp đồng mua <b>sự bảo vệ</b>. Hai thứ khác nhau.</p>
+  </div>
+  <div class="foot">Nguồn: điều khoản chính thức của Anthropic, OpenAI, Google, GitHub — kiểm tra ngày 17/07/2026</div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 1 · Bằng chứng</div>
+  <div class="b">
+    <h2>“Xóa hội thoại là xong” — một tòa án đã trả lời câu đó</h2>
+    <p style="margin-top:6px;font-size:19px">Năm 2025, trong vụ <b>New York Times kiện OpenAI</b>, tòa ra lệnh buộc OpenAI <b>giữ lại</b> dữ liệu người dùng — đè lên chính lời hứa “xóa sau 30 ngày” của họ.</p>
+    <div class="q" style="margin-top:12px">
+      “<b>Is my data impacted? Yes</b>, if you have a ChatGPT <b>Free, Plus, Pro, and Team</b> subscription or if you use the OpenAI API (<b>without a Zero Data Retention agreement</b>).<br>
+      This <b>does not impact ChatGPT Enterprise or ChatGPT Edu</b> customers.”
+      <span class="src">Thông báo chính thức của OpenAI về vụ kiện NYT</span>
+    </div>
+    <div class="c2" style="margin-top:14px">
+      <div class="card r"><h3>Gói cá nhân — kể cả Pro 200 USD</h3><p><b>Bị ảnh hưởng.</b> Dữ liệu bị giữ lại theo lệnh tòa, bất kể bạn đã bấm xóa.</p></div>
+      <div class="card g"><h3>Gói doanh nghiệp</h3><p><b>Được loại trừ.</b> Hợp đồng đã bảo vệ họ — trong một tình huống có thật, không giả định.</p></div>
+    </div>
+    <p class="big" style="margin-top:14px">Trên gói cá nhân, <b>“Xóa” không phải là một đảm bảo pháp lý.</b><br>Nó là một lời hứa vận hành — và tòa án có thể vô hiệu nó.</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+

@@ -1,0 +1,275 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<style>@page{size:338mm 190mm;margin:0}</style>
+
+<!-- ══════════ BÌA ══════════ -->
+
+<section class="slide t">
+  <div class="tag">BUỔI 2 · AI1</div>
+  <div class="b">
+    <h1>Giao việc cho AI đúng cách</h1>
+    <p class="sub">Buổi 1 cho bạn tấm vé an toàn. Buổi 2 dạy cách làm cho giỏi — và bước đầu tiên là <b>giao đúng việc</b>.</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 1 — TỪ AN TOÀN SANG LÀM GIỎI ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Mở đầu</div>
+  <div class="b">
+    <h2>Từ "dùng an toàn" sang "dùng cho giỏi"</h2>
+    <p class="sub" style="margin-bottom:14px">Có tấm vé an toàn rồi, câu hỏi đổi khác: làm sao để AI thật sự đỡ việc, chứ không phải tốn thời gian sửa lại?</p>
+    <div class="c2">
+      <div class="card g">
+        <h3>Buổi 1 — An toàn</h3>
+        <p>Cái gì được đưa, cái gì không. Tài khoản nào cho dữ liệu thật.</p>
+        <p style="margin-top:8px"><b>Kết quả:</b> bạn dùng AI không gây rủi ro.</p>
+      </div>
+      <div class="card y">
+        <h3>Buổi 2 — Làm giỏi</h3>
+        <p>AI giúp được thật, tiết kiệm thời gian, chất lượng tốt hơn.</p>
+        <p style="margin-top:8px"><b>Bắt đầu từ:</b> giao đúng việc — điều nhiều người bỏ qua.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px">
+      Giao sai việc thì dù prompt hay đến mấy, bạn vẫn ngồi dọn kết quả. Đúng việc là nền của mọi kỹ năng còn lại.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 2 + 3 — AI GIỎI / DỞ VIỆC GÌ ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Phân loại việc</div>
+  <div class="b">
+    <h2>AI giỏi việc gì — dở việc gì</h2>
+    <div class="c2" style="margin-top:8px">
+      <div class="card g">
+        <h3><span class="v">✓</span> AI làm tốt</h3>
+        <ul>
+          <li>Viết <b>bản nháp đầu tiên</b> cho bạn sửa</li>
+          <li><b>Tóm tắt</b> một tài liệu dài</li>
+          <li><b>Chuyển thể</b>: đổi văn nói ↔ văn viết, đổi giọng điệu</li>
+          <li><b>Gợi ý nhiều hướng</b> khi bạn đang bí</li>
+          <li><b>Giải thích</b> khái niệm khó cho dễ hiểu</li>
+          <li><b>Soi lỗi</b>, tìm chỗ chưa rõ trong một đoạn</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3><span class="x">✗</span> Đừng giao hẳn cho AI</h3>
+        <ul>
+          <li><b>Quyết định cuối cùng</b> — nó không chịu trách nhiệm, bạn mới chịu</li>
+          <li><b>Con số, tên riêng, điều luật</b> chưa kiểm — nó nói rất chắc về thứ sai</li>
+          <li>Việc đòi <b>chính xác tuyệt đối</b> — số gửi khách hàng, chỉ để nháp rồi kiểm từng dòng</li>
+          <li>Việc bạn <b>không thể kiểm lại</b> kết quả</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ok" style="margin-top:14px">
+      Điểm chung nhóm việc AI làm tốt: <b>bạn vẫn là người đọc lại và quyết định cuối cùng.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 3 — AI NÓI CHẮC VỀ THỨ SAI ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Cảnh giác</div>
+  <div class="b">
+    <h2>AI có thể nói rất chắc chắn về một thứ sai</h2>
+    <p class="sub" style="margin-bottom:14px">Đây là lý do những việc dưới đây không được giao hẳn: AI không "biết mình không biết". Nó viết trơn tru cả khi bịa.</p>
+    <table style="margin-top:4px">
+      <tr><th style="width:34%">Loại thông tin</th><th>Vì sao nguy hiểm khi tin ngay</th></tr>
+      <tr><td><b>Con số</b><br><small>doanh thu, tỷ lệ, giá</small></td>
+          <td>Nghe hợp lý nhưng có thể sai một chữ số. Gửi khách hàng là mất uy tín — hoặc mất tiền.</td></tr>
+      <tr><td><b>Tên riêng, trích dẫn</b></td>
+          <td>AI hay "bịa" tên người, tên tài liệu, số điều luật nghe rất thật.</td></tr>
+      <tr><td><b>Điều luật, quy định</b></td>
+          <td>Có thể trích sai điều, sai năm, hoặc dẫn văn bản không tồn tại.</td></tr>
+    </table>
+    <div class="warn" style="margin-top:14px">
+      Quy tắc: <b>con số và sự thật do AI đưa ra = chưa kiểm.</b> Luôn đối chiếu nguồn gốc trước khi dùng cho việc thật.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 4 — TÁCH MỘT VIỆC LÀM ĐÔI ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Mẹo cốt lõi</div>
+  <div class="b">
+    <h2>Đừng giao cả một việc — hãy tách nó làm đôi</h2>
+    <table style="margin-top:8px">
+      <tr><th style="width:50%">Giao AI</th><th style="width:50%">Bạn giữ</th></tr>
+      <tr><td>Bản nháp</td><td>Đọc lại</td></tr>
+      <tr><td>Các gợi ý, phương án</td><td>Sửa cho đúng</td></tr>
+      <tr><td>Phần khung, dàn ý</td><td>Ra quyết định</td></tr>
+      <tr><td>Chuyển thể, đổi giọng</td><td>Chịu trách nhiệm cuối cùng</td></tr>
+    </table>
+    <div class="q" style="margin-top:14px">
+      Ví dụ — <b>email khó gửi khách:</b> để AI ra <b>3 bản nháp</b> với 3 giọng khác nhau. Còn <b>chọn bản nào, sửa câu nào, bấm gửi</b> — là bạn.
+    </div>
+    <div class="ok" style="margin-top:12px">
+      <b>AI là trợ lý, không phải người ký tên.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 5 — CHỌN CÔNG CỤ ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Chọn công cụ</div>
+  <div class="b">
+    <h2>Chọn xong việc thì chọn công cụ — 3 câu hỏi nhanh</h2>
+    <div class="c3" style="margin-top:8px">
+      <div class="card"><h3>1 · Việc này là gì?</h3><p>Viết, code, hay tra cứu? Mỗi loại có công cụ hợp hơn.</p></div>
+      <div class="card y"><h3>2 · Có dữ liệu công việc?</h3><p>Trong nội dung có dữ liệu thật của công ty / khách hàng không?</p></div>
+      <div class="card r"><h3>3 · Tài khoản nào?</h3><p>Có dữ liệu thật → <b>bắt buộc tài khoản công ty cấp</b>, không dùng cá nhân.</p></div>
+    </div>
+    <div class="warn" style="margin-top:16px">
+      Chỗ nối với Buổi 1: <b>nếu có dữ liệu thật, phải dùng tài khoản công ty cấp</b> — không phải tài khoản cá nhân.
+    </div>
+    <div class="ok" style="margin-top:12px">
+      Chọn công cụ nào cũng được, miễn <b>hợp việc</b> và <b>đúng tầng tài khoản</b>. Và ghi lại một dòng: <b>vì sao mình chọn nó.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 6 — PHIẾU KẾ HOẠCH ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Phiếu kế hoạch</div>
+  <div class="b">
+    <h2>Phiếu lập kế hoạch dùng AI — 4 dòng, 1 phút</h2>
+    <p class="sub" style="margin-bottom:12px">Nghe nhiều bước, nhưng viết ra chỉ mất một phút. Một phút ở đây tiết kiệm hàng chục phút sửa tới sửa lui sau đó.</p>
+    <table style="margin-top:4px">
+      <tr><th style="width:30%">Dòng</th><th>Ví dụ — viết lại email báo giá cho khách</th></tr>
+      <tr><td><b>1. Việc cần làm</b></td><td>Soạn email trả lời khách hỏi về tiến độ dự án</td></tr>
+      <tr><td><b>2. Phần giao AI</b></td><td>Ra 3 bản nháp với 3 giọng (trang trọng / thân thiện / ngắn gọn)</td></tr>
+      <tr><td><b>3. Phần tự giữ</b></td><td>Kiểm mốc thời gian, chọn bản, sửa câu, bấm gửi</td></tr>
+      <tr><td><b>4. Công cụ + lý do</b></td><td>Tài khoản công ty cấp — vì email có tên khách và thông tin dự án</td></tr>
+    </table>
+    <div class="note" style="margin-top:14px">
+      Đây cũng chính là <b>bài thực hành các bạn sẽ nộp cuối buổi.</b> Điền phiếu cho một việc thật của bạn.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ VÍ DỤ CÔNG TY PHẦN MỀM ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI1 · Ví dụ tại Luvina</div>
+  <div class="b">
+    <h2>Tách việc làm đôi — vài ví dụ ở công ty phần mềm</h2>
+    <table style="margin-top:8px">
+      <tr><th style="width:26%">Việc</th><th style="width:37%">Giao AI (nháp / gợi ý)</th><th>Bạn giữ (kiểm / quyết)</th></tr>
+      <tr><td><b>Viết unit test</b></td>
+          <td>Sinh khung test cho hàm, gợi ý các case biên</td>
+          <td>Kiểm test có đúng nghiệp vụ không, chạy thật, bổ sung case thiếu</td></tr>
+      <tr><td><b>Dịch tài liệu VI ↔ JA</b></td>
+          <td>Bản dịch nháp, đề xuất cách diễn đạt</td>
+          <td>Rà thuật ngữ chuyên ngành, sắc thái với khách Nhật</td></tr>
+      <tr><td><b>Viết commit / báo cáo</b></td>
+          <td>Tóm tắt thay đổi thành đoạn văn gọn</td>
+          <td>Đối chiếu đúng việc đã làm, sửa cho chính xác</td></tr>
+      <tr><td><b>Review code</b></td>
+          <td>Soi lỗi tiềm ẩn, gợi ý chỗ khó đọc</td>
+          <td>Quyết sửa gì, chịu trách nhiệm bản merge</td></tr>
+    </table>
+    <div class="ok" style="margin-top:14px">
+      Mẫu số chung: <b>AI dựng phần khung, bạn giữ phần đúng.</b> Không việc nào giao trọn gói.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CẢNH 7 — CHỐT ══════════ -->
+
+<section class="slide s">
+  <div class="sub">AI1 · Chốt lại</div>
+  <h1>AI là trợ lý giỏi.<br>Bạn vẫn là người quyết.</h1>
+  <p class="sub" style="margin-top:18px;font-size:20px">Giao đúng việc thì AI giúp thật — giao sai việc thì bạn tốn thời gian dọn.<br>Để AI làm <b>nháp và gợi ý</b>; giữ lại cho mình <b>quyết định và trách nhiệm</b>.</p>
+  <p class="sub" style="margin-top:14px;font-size:17px">Bài sau: chuẩn bị thông tin để đưa cho AI — vì giao đúng việc rồi mà đưa thiếu thông tin, nó vẫn phải đoán.</p>
+  <div class="n"></div>
+</section>
+

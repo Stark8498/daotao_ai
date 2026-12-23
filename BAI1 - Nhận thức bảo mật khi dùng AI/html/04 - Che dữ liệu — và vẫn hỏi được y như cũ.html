@@ -1,0 +1,247 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<!-- ══════════ PHẦN 0 — VÌ SAO ══════════ -->
+
+<section class="slide">
+  <div class="tag">Điều 3 · Kỹ năng che dữ liệu</div>
+  <div class="b">
+    <h2>Che dữ liệu — và vẫn hỏi được y như cũ</h2>
+    <div class="q" style="margin-top:6px">
+      “Nếu cần thiết phải sử dụng dữ liệu mật để phát triển/kiểm thử, cần phải sử dụng các <b>biện pháp che giấu dữ liệu (data masking) trước khi sử dụng</b>.”
+      <span class="src">LUV-ISMS-RE-004 — Quy định phân loại &amp; xử lý thông tin. Đây là đường quy định <b>cho phép</b>.</span>
+    </div>
+    <div class="c2" style="margin-top:12px">
+      <div class="card r"><h3>❌ Trước</h3>
+        <div class="mono">Lỗi khi khách <b>Nguyễn Văn An</b><br>(CCCD <b>001199003456</b>, <b>0912345678</b>)<br>đăng nhập <b>VietBank Core</b>:<br>DB <b>prod-vtb-01.vietbank.vn</b><br>timeout ở bảng <b>tbl_customer</b></div>
+      </div>
+      <div class="card g"><h3>✅ Sau</h3>
+        <div class="mono">Lỗi khi khách <b>[TÊN]</b><br>(<b>[CCCD]</b>, <b>[SĐT]</b>)<br>đăng nhập <b>một hệ thống ngân hàng</b>:<br>DB <b>[HOST]</b><br>timeout ở bảng <b>[BẢNG_KH]</b></div>
+      </div>
+    </div>
+    <div class="ok" style="margin-top:12px">
+      <b>Câu hỏi kỹ thuật không mất gì cả.</b> AI vẫn trả lời được vì sao timeout — nó <b>không cần biết bạn làm cho ai</b>.
+      Bạn chỉ bỏ đi thứ AI không cần, mà lại là thứ khiến bạn vi phạm.
+    </div>
+    <p class="big" style="margin-top:10px;color:var(--luv)">Câu thần chú: <b>AI không cần biết bạn làm cho ai.</b></p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 3 · Kỹ năng che dữ liệu</div>
+  <div class="b">
+    <h2>Che <u>hàng loạt</u> — đừng che tay từng chỗ</h2>
+    <p class="sub" style="margin-bottom:12px">Che tay thì sẽ sót. Sót một lần là đủ. Đây là cách làm sạch cả file trong 30 giây.</p>
+    <div class="c3">
+      <div class="card"><h3>Excel / Word</h3>
+        <p><b>Ctrl+H</b> → Replace All.</p>
+        <ul><li>Cột tên → <span class="mono" style="display:inline;padding:0 4px">[TÊN]</span></li><li>Cột SĐT → <span class="mono" style="display:inline;padding:0 4px">[SĐT]</span></li><li>Cột CCCD → <span class="mono" style="display:inline;padding:0 4px">[CCCD]</span></li></ul>
+        <p style="margin-top:6px"><b>Rồi Save As file mới.</b></p>
+      </div>
+      <div class="card"><h3>Text / log / code</h3>
+        <p>Notepad++ / VS Code:<br><b>Ctrl+H</b> → bật <b>Regex</b>.</p>
+        <ul><li>Email → <span class="mono" style="display:inline;padding:0 4px">[EMAIL]</span></li><li>Số điện thoại → <span class="mono" style="display:inline;padding:0 4px">[SĐT]</span></li></ul>
+        <p style="margin-top:6px">Không biết regex? Hỏi AI viết hộ — <b>việc đó an toàn</b>, nó không cần dữ liệu của bạn.</p>
+      </div>
+      <div class="card"><h3>Ảnh chụp màn hình</h3>
+        <p>Bôi đen <b>trước khi</b> chụp, không phải sau.</p>
+        <ul><li>Đóng Slack / mail</li><li>Ẩn thanh tab</li><li>Kiểm góc màn hình</li></ul>
+        <p style="margin-top:6px">Làm mờ bằng blur nhẹ <b>không an toàn</b> — có thể khôi phục.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>Giữ nguyên cấu trúc khi thay.</b> Đừng xóa cột — thay giá trị. Đừng đổi <span class="mono" style="display:inline;padding:0 4px">Nguyễn Văn An</span> thành <span class="mono" style="display:inline;padding:0 4px">xxx</span> mà thành <span class="mono" style="display:inline;padding:0 4px">[TÊN_1]</span>, <span class="mono" style="display:inline;padding:0 4px">[TÊN_2]</span> — để AI vẫn hiểu đây là những người khác nhau.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 3 · Việc thật của bạn</div>
+  <div class="b">
+    <h2>Việc hàng ngày — làm thế nào cho đúng</h2>
+    <p class="sub" style="margin-bottom:8px">Tìm dòng của phòng mình. Cách làm đúng chỉ tốn thêm <b>chưa tới 1 phút</b>.</p>
+    <table>
+      <tr><th style="width:13%">Phòng</th><th style="width:25%">Bạn muốn nhờ AI</th><th style="width:24%">Vướng ở đâu</th><th>Làm thế này</th></tr>
+      <tr><td><b>Kế toán</b></td><td>Kiểm tra công thức trong bảng lương</td><td>File có lương thật cả phòng</td><td>File mới, thay hết số lương bằng <b>số giả</b> (1.000.000). Hỏi về <b>công thức</b> — AI không cần số thật.</td></tr>
+      <tr><td><b>Nhân sự</b></td><td>Tóm tắt 50 CV ứng viên</td><td>Tên, SĐT, email, CCCD thật</td><td><b>Ctrl+H</b>: tên → <span class="mono" style="display:inline;padding:0 4px">[ỨNG VIÊN_1]</span>. <b>Xóa hẳn</b> cột SĐT/CCCD — tóm tắt không cần chúng.</td></tr>
+      <tr><td><b>Marketing</b></td><td>Viết bài PR về dự án mới</td><td>Tên khách hàng chưa được công bố</td><td>Thay tên → <i>"một khách hàng ngành bán lẻ Nhật Bản"</i>. Bài viết vẫn hay như thường.</td></tr>
+      <tr><td><b>Presale<br>Kinh doanh</b></td><td>Sửa văn phong email báo giá</td><td>Tên khách hàng + số tiền</td><td>Thay → <span class="mono" style="display:inline;padding:0 4px">[KHÁCH HÀNG]</span>, <span class="mono" style="display:inline;padding:0 4px">[SỐ TIỀN]</span>. AI sửa <b>văn phong</b>, nó không quan tâm con số.</td></tr>
+      <tr><td><b>QA · BSE</b></td><td>Sinh testcase / dịch spec</td><td>Spec khách hàng gửi = <b>Mật</b></td><td>Đừng dán spec. <b>Viết lại yêu cầu bằng lời chung</b>: <i>"màn hình đăng nhập, khóa sau 5 lần sai, OTP hết hạn 3 phút"</i>.</td></tr>
+      <tr><td><b>Phát triển</b></td><td>Sửa bug hàm login</td><td>Code dự án khách hàng</td><td>Kiểm <b>tài khoản đang đăng nhập</b> (§Phần 3). Đúng tài khoản công ty + khách hàng đã duyệt → làm được.</td></tr>
+    </table>
+    <div class="ok" style="margin-top:12px">
+      Để ý điểm chung: <b>trong mọi dòng, AI vẫn giúp được y như cũ.</b> Bạn không mất gì. Chỉ bỏ đi phần nó không cần.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Điều 3 · Việc thật của bạn</div>
+  <div class="b">
+    <h2>Phần lớn việc bạn nhờ AI <u>không cần dữ liệu thật nào cả</u></h2>
+    <p class="sub" style="margin-bottom:12px">Đây là điều dễ bị bỏ qua nhất — và nhận ra nó là đã xử lý xong phần lớn rủi ro.</p>
+    <div class="c2">
+      <div class="card g">
+        <h3>✅ Cứ hỏi thoải mái — không cần nghĩ</h3>
+        <ul>
+          <li>“Hàm VLOOKUP dùng thế nào?”</li>
+          <li>“Viết email từ chối lịch sự bằng tiếng Nhật”</li>
+          <li>“Giải thích Docker cho người mới”</li>
+          <li>“Regex tìm số điện thoại Việt Nam?”</li>
+          <li>“Cách trình bày slide cho thuyết phục”</li>
+          <li>“Python đọc file CSV thế nào?”</li>
+        </ul>
+        <p style="margin-top:8px"><b>Không có gì của Luvina rời khỏi máy bạn.</b></p>
+      </div>
+      <div class="card r">
+        <h3>⚠️ Dừng lại một nhịp</h3>
+        <ul>
+          <li>Có <b>tên người</b> trong đó không?</li>
+          <li>Có <b>tên khách hàng</b> không?</li>
+          <li>Có <b>số liệu thật</b> không?</li>
+          <li>Có <b>code / spec dự án</b> không?</li>
+          <li>Có <b>mật khẩu, key</b> không?</li>
+          <li>Tôi đang <b>đính kèm cả file</b> à?</li>
+        </ul>
+        <p style="margin-top:8px"><b>Có một dấu tích → che nó đi.</b></p>
+      </div>
+    </div>
+    <p class="big" style="margin-top:14px;color:var(--luv)">Ước tính: <b>khoảng 8 trên 10 câu</b> bạn hỏi AI nằm ở cột xanh.<br>Chỉ cần cẩn thận với 2 câu còn lại.</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide s">
+  <div class="sub">Phần 2</div>
+  <h1>Dùng AI qua<br>Desktop app</h1>
+  <p class="sub" style="margin-top:16px;font-size:20px">Tiện hơn trình duyệt. Và thấy nhiều hơn bạn tưởng.</p>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Desktop</div>
+  <div class="b">
+    <h2>Khác biệt: app <u>ở trong máy bạn</u></h2>
+    <div class="c2" style="margin-top:8px">
+      <div class="card"><h3>Trình duyệt</h3><p>Chỉ thấy cái bạn <b>chủ động</b> kéo vào hoặc dán vào. Bạn chọn từng thứ một.</p></div>
+      <div class="card r"><h3>Desktop app</h3><p>Có thể <b>đọc file trên ổ đĩa</b>, <b>nhìn màn hình</b>, và <b>kết nối vào Drive / Slack / mail</b> của bạn — nếu bạn cho phép.</p></div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      <b>Vấn đề không phải app xấu.</b> Vấn đề là bạn cấp quyền <b>một lần</b>, lúc đang vội, rồi <b>quên mất mình đã cấp</b>. Ba tháng sau nó vẫn còn quyền đó.
+    </div>
+    <p class="big" style="margin-top:14px">Trình duyệt: bạn quyết định <b>từng lần</b>.<br>Desktop app: bạn quyết định <b>một lần, cho mãi mãi</b>.</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Desktop</div>
+  <div class="b">
+    <h2>Khoanh một cái sân riêng cho AI</h2>
+    <div class="c2" style="margin-top:8px">
+      <div class="card g">
+        <h3>✅ Nên</h3>
+        <div class="mono" style="margin:8px 0">D:\AI-work\</div>
+        <ul>
+          <li>Một thư mục <b>duy nhất</b> cho AI</li>
+          <li>Chỉ chép vào đó thứ <b>đã che dữ liệu</b></li>
+          <li>Dọn định kỳ</li>
+          <li>AI chỉ được trỏ vào đúng đây</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3>❌ Không bao giờ</h3>
+        <div class="mono" style="margin:8px 0">D:\Projects\<br>C:\Users\ban\Documents\<br>C:\  (cả ổ đĩa)</div>
+        <ul>
+          <li>Trỏ AI vào thư mục dự án</li>
+          <li>Cho quyền “toàn bộ máy”</li>
+          <li>Bật kết nối Drive / Slack / mail “cho tiện”</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      <b>Về connector:</b> nối AI vào Google Drive không phải là cho nó xem <i>một file</i>. Là cho nó xem <b>mọi thứ trong Drive của bạn</b> — gồm cả những thư mục người khác share cho bạn mà bạn còn chẳng nhớ.
+    </div>
+    <p class="big" style="margin-top:12px;color:var(--luv)">Nguyên tắc: cấp <b>ít nhất có thể</b>, và <b>bật xác nhận</b> cho mọi hành động ghi/xóa/gửi.</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ PHẦN 3 — CLI ══════════ -->
+
+

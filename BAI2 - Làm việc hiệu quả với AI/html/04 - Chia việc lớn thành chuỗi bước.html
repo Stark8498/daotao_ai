@@ -1,0 +1,281 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<style>@page{size:338mm 190mm;margin:0}</style>
+
+<!-- ══════════ BUỔI 2 · BÀI 4 — ĐIỀU PHỐI AI ══════════ -->
+
+<section class="slide t">
+  <div class="tag">Buổi 2 · AI4</div>
+  <h1>Chia việc lớn thành<br>chuỗi bước</h1>
+  <p style="margin-top:24px;font-size:19px;opacity:.95">Có việc quá lớn để AI làm gọn trong một câu lệnh.<br>Điều phối là kỹ năng bẻ nó thành chuỗi bước nhỏ — rồi giao từng bước.</p>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Vì sao phải chia</div>
+  <div class="b">
+    <h2>Nhồi cả việc vào một câu lệnh — kết quả lộn xộn</h2>
+    <p class="sub" style="margin-bottom:14px">AI làm tốt nhất khi mỗi lượt chỉ có <b>một mục tiêu rõ ràng</b>. Giao mười đầu mục cùng lúc, nó làm hời hợt tất cả.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3><span class="x">✗</span> Một câu lệnh khổng lồ</h3>
+        <ul>
+          <li>Một mục tiêu mờ, mười yêu cầu chồng lên nhau</li>
+          <li>Kết quả thiếu chỗ này, sai chỗ kia</li>
+          <li>Sai sót <b>dồn hết về cuối</b>, khó tìm khó sửa</li>
+          <li>Sửa lâu hơn cả tự làm từ đầu</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Chia thành chuỗi bước</h3>
+        <ul>
+          <li>Mỗi bước một mục tiêu → AI làm <b>sâu</b></li>
+          <li>Kiểm được từng phần ngay khi xong</li>
+          <li>Bắt lỗi sớm, không để dồn về cuối</li>
+          <li>Làm tới đâu chắc tới đó</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ok" style="margin-top:16px">
+      Chia bước <b>không phải là làm chậm lại</b> — nó là cách để <b>không phải làm lại</b>.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Điểm cốt lõi</div>
+  <div class="b">
+    <h2>Nối bước — kết quả bước trước là đầu vào bước sau</h2>
+    <p class="sub" style="margin-bottom:16px">Ví dụ viết một tài liệu. Mỗi mũi tên là một lần bạn kiểm trước khi đi tiếp.</p>
+    <div class="c3">
+      <div class="card g"><h3>Bước 1 · Lập dàn ý</h3><p>Nhờ AI dựng dàn ý cho tài liệu.</p><p style="margin-top:8px;color:var(--muted);font-size:14px"><b>Bạn duyệt dàn ý →</b></p></div>
+      <div class="card g"><h3>Bước 2 · Viết từng phần</h3><p>Đưa <b>dàn ý đã duyệt</b> vào, nhờ viết nội dung từng mục.</p><p style="margin-top:8px;color:var(--muted);font-size:14px"><b>Bạn duyệt bản viết →</b></p></div>
+      <div class="card g"><h3>Bước 3 · Rà giọng văn</h3><p>Nhờ AI soát lại giọng văn, tính nhất quán, lỗi diễn đạt.</p><p style="margin-top:8px;color:var(--muted);font-size:14px"><b>Bạn chốt bản cuối.</b></p></div>
+    </div>
+    <div class="note" style="margin-top:16px">
+      Kết quả bước 1 <b>chảy vào</b> bước 2, bước 2 chảy vào bước 3. Mỗi điểm nối, <b>bạn kiểm trước khi sang bước tiếp</b> — sai sót không bị dồn về cuối.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Cách bẻ việc</div>
+  <div class="b">
+    <h2>Từ một việc lớn → các bước con giao được</h2>
+    <p class="sub" style="margin-bottom:10px">Mỗi hàng: một việc quen thuộc, bẻ thành chuỗi bước, mỗi bước một mục tiêu kiểm được.</p>
+    <table style="margin-top:6px">
+      <tr><th style="width:26%">Việc lớn</th><th>Bẻ thành chuỗi bước con (mỗi bước kiểm rồi mới đi tiếp)</th></tr>
+      <tr><td><b>Viết một tài liệu</b></td>
+          <td>1. Lập dàn ý → 2. Viết từng phần theo dàn ý → 3. Rà giọng văn, thống nhất thuật ngữ</td></tr>
+      <tr><td><b>Phân tích một file dữ liệu</b></td>
+          <td>1. Mô tả cấu trúc &amp; làm sạch → 2. Thống kê các chỉ số → 3. Rút nhận định → 4. Soạn phần trình bày</td></tr>
+      <tr><td><b>Chuẩn bị một buổi họp</b></td>
+          <td>1. Chốt mục tiêu &amp; người dự → 2. Dựng agenda → 3. Soạn tài liệu từng mục → 4. Viết thư mời</td></tr>
+      <tr><td><b>Trả lời một email khó</b></td>
+          <td>1. Tóm ý người gửi &amp; điều họ cần → 2. Liệt kê các phương án trả lời → 3. Viết bản nháp theo phương án đã chọn</td></tr>
+    </table>
+    <div class="ok" style="margin-top:14px">
+      Quy tắc bẻ: mỗi bước <b>trả về một thứ kiểm được</b>, và bước sau chỉ cần <b>đầu ra của bước trước</b> — không cần bạn giải thích lại từ đầu.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Phải nhớ</div>
+  <div class="b">
+    <h2>AI không nhớ giữa các phiên — bạn mang ngữ cảnh theo</h2>
+    <div class="warn" style="margin-top:8px">
+      Đóng cửa sổ chat rồi mở lại, AI <b>không biết bạn đã làm gì trước đó</b>. Nó không tự nhớ kết quả các bước trước. Đừng cho rằng nó còn nhớ — <b>nó không nhớ</b>.
+    </div>
+    <div class="c2" style="margin-top:14px">
+      <div class="card r">
+        <h3><span class="x">✗</span> Cho rằng AI còn nhớ</h3>
+        <p>Sang phiên mới, gõ tiếp <i>“viết phần 2 đi”</i> — AI không biết phần 1 là gì, đoán mò, lệch hướng.</p>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Chủ động mang theo</h3>
+        <p>Khi chuyển bước hoặc chuyển phiên: <b>dán lại</b> kết quả bước trước, hoặc <b>tóm tắt lại</b> bối cảnh và quyết định đã chốt, rồi mới giao bước mới.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      Coi mỗi phiên như giao việc cho một người <b>chưa đọc gì trước đó</b>: đưa đủ đầu vào thì họ làm đúng, đưa thiếu thì họ đoán.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Ví dụ Dev</div>
+  <div class="b">
+    <h2>“Viết cho tôi tính năng này” → bốn lượt nhỏ</h2>
+    <p class="sub" style="margin-bottom:14px">Thay một câu lệnh khổng lồ bằng chuỗi bốn bước, mỗi bước kiểm được.</p>
+    <div class="c2">
+      <div class="card g"><h3>Bước 1 · Làm rõ yêu cầu</h3><p>Đưa REQ, nhờ AI <b>chỉ ra chỗ chưa rõ</b>, câu hỏi cần chốt trước khi code.</p></div>
+      <div class="card g"><h3>Bước 2 · Chọn thiết kế</h3><p>Nhờ AI <b>gợi ý vài hướng thiết kế</b>; bạn cân nhắc và <b>chọn một</b>.</p></div>
+      <div class="card g"><h3>Bước 3 · Sinh code</h3><p>Sinh code <b>theo thiết kế đã chọn</b> — không phải theo mặc định của AI.</p></div>
+      <div class="card g"><h3>Bước 4 · Viết test</h3><p>Viết test cho chính code vừa sinh, để kiểm hành vi.</p></div>
+    </div>
+    <div class="ok" style="margin-top:16px">
+      Bốn lượt nhỏ, mỗi lượt <b>kiểm được</b> — kết quả chắc hơn hẳn một câu lệnh khổng lồ. Và bạn còn <b>lái được</b> hướng thiết kế thay vì nhận đại cái AI đoán.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Thứ tự &amp; phụ thuộc</div>
+  <div class="b">
+    <h2>Canh chỗ phụ thuộc — bước nào phải xong trước</h2>
+    <p style="margin-top:4px;font-size:18px">Khi chia bước, để ý: bước sau chỉ làm được khi bước trước đã xong. Sắp <b>sai thứ tự</b> thì AI đoán bừa phần còn thiếu.</p>
+    <div class="c2" style="margin-top:14px">
+      <div class="card r">
+        <h3><span class="x">✗</span> Bỏ qua phụ thuộc</h3>
+        <ul>
+          <li>Nhờ viết <b>kết luận</b> khi chưa có dữ liệu</li>
+          <li>Sinh <b>code</b> khi chưa chốt thiết kế</li>
+          <li>Soạn <b>thư mời</b> khi chưa chốt agenda</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Sắp đúng thứ tự</h3>
+        <ul>
+          <li>Có dữ liệu <b>rồi</b> mới rút kết luận</li>
+          <li>Chốt thiết kế <b>rồi</b> mới sinh code</li>
+          <li>Chốt agenda <b>rồi</b> mới viết thư mời</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      Ở <b>mỗi điểm nối</b>, bạn là người kiểm và quyết có đi tiếp không. <b>Bạn điều phối · AI thực thi từng chặng.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Điểm nối cần kiểm</div>
+  <div class="b">
+    <h2>Tại mỗi điểm nối — kiểm ba thứ trước khi đi tiếp</h2>
+    <p class="sub" style="margin-bottom:14px">Điểm nối là chỗ đầu ra bước trước thành đầu vào bước sau. Rác lọt qua đây sẽ nhân lên ở các bước tiếp.</p>
+    <div class="c3">
+      <div class="card y"><h3>1 · Đúng chưa?</h3><p>Đầu ra bước này có <b>chính xác</b> không? Số liệu, sự việc có cần đối chiếu nguồn không?</p></div>
+      <div class="card y"><h3>2 · Đủ chưa?</h3><p>Bước sau cần gì thì đầu ra này đã có <b>đủ</b> chưa, hay còn thiếu chỗ AI sẽ phải đoán?</p></div>
+      <div class="card y"><h3>3 · Đúng hướng chưa?</h3><p>Có đang <b>lệch mục tiêu</b> không? Nếu lệch, chỉnh <b>ngay tại đây</b> — đừng để trôi xuống bước sau.</p></div>
+    </div>
+    <div class="warn" style="margin-top:16px">
+      Nếu điểm nối chưa đạt: <b>sửa hoặc làm lại bước đó</b>, chưa đi tiếp. Một điểm nối lỏng làm hỏng cả chuỗi phía sau.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide">
+  <div class="tag">AI4 · Quy trình thật</div>
+  <div class="b">
+    <h2>Một quy trình thật: từ yêu cầu khách → bản chào</h2>
+    <p class="sub" style="margin-bottom:12px">Việc rối, nhiều đầu mục. Điều phối biến nó thành chuỗi gọn — mỗi bước mang ngữ cảnh bước trước sang.</p>
+    <table>
+      <tr><th style="width:16%">Bước</th><th style="width:44%">Giao cho AI</th><th>Điểm nối bạn kiểm</th></tr>
+      <tr><td><b>1. Hiểu yêu cầu</b></td><td>Tóm tắt email khách, liệt kê điều họ thực sự cần</td><td>Đúng ý khách chưa? Thiếu ràng buộc nào?</td></tr>
+      <tr><td><b>2. Phác phương án</b></td><td>Đưa bản tóm tắt đã duyệt → gợi ý 2–3 hướng giải quyết</td><td>Chọn <b>một</b> hướng khả thi với nguồn lực</td></tr>
+      <tr><td><b>3. Dựng nội dung</b></td><td>Đưa hướng đã chọn → viết phạm vi, mốc thời gian, chi phí</td><td>Số liệu khớp thực tế? Không lộ dữ liệu cấm?</td></tr>
+      <tr><td><b>4. Hoàn thiện</b></td><td>Đưa bản nháp → chỉnh giọng văn, dựng bản chào gửi khách</td><td>Bạn duyệt lần cuối rồi mới gửi</td></tr>
+    </table>
+    <div class="ok" style="margin-top:14px">
+      Mỗi bước, <b>kết quả đã duyệt của bước trước</b> được dán vào làm đầu vào — vì AI không tự nhớ. Làm tới đâu chắc tới đó.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<section class="slide s">
+  <div class="sub">Buổi 2 · AI4 · Chốt</div>
+  <h1>Chia nhỏ · nối bước ·<br>kiểm từng chặng</h1>
+  <div class="b" style="flex:none;margin-top:22px">
+    <ul style="font-size:20px;opacity:.96">
+      <li>Việc lớn thì <b>chia nhỏ</b> — mỗi bước một mục tiêu.</li>
+      <li><b>Nối bước</b>: kết quả bước trước là đầu vào bước sau.</li>
+      <li>Luôn <b>kiểm ở mỗi điểm nối</b> trước khi đi tiếp.</li>
+      <li>AI <b>không nhớ giùm bạn</b> — bạn mang ngữ cảnh theo.</li>
+    </ul>
+  </div>
+  <p style="margin-top:20px;font-size:18px;opacity:.9">Bạn điều phối, AI thực thi từng chặng. Bài sau: <b>kiểm chứng kết quả AI trước khi dùng.</b></p>
+  <div class="n"></div>
+</section>
+

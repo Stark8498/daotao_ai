@@ -1,0 +1,284 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<style>@page{size:338mm 190mm;margin:0}</style>
+
+<!-- ══════════ BÌA ══════════ -->
+
+<section class="slide t">
+  <div class="tag" style="color:rgba(255,255,255,.85)">Buổi 2 · AI2</div>
+  <div class="b" style="justify-content:center">
+    <h1>Chuẩn bị đầu vào cho AI</h1>
+    <p class="sub" style="font-size:22px;margin-top:14px">Rác vào thì rác ra — chuẩn bị kỹ thì kết quả tốt.</p>
+    <p class="big" style="margin-top:6px;color:rgba(255,255,255,.92)">Đưa <u>đủ</u> · lọc <u>thừa</u> · ẩn <u>nhạy cảm</u></p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ VÌ SAO ══════════ -->
+
+<section class="slide">
+  <div class="tag">Vì sao</div>
+  <div class="b">
+    <h2>AI không đọc được suy nghĩ của bạn</h2>
+    <p class="sub" style="margin-bottom:12px">Buổi trước ta chọn đúng việc để giao. Nhưng giao đúng việc mà đưa thiếu thông tin, AI vẫn phải tự đoán — và nó đoán sai lúc nào bạn cũng không biết.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3>AI <span class="x">không</span> biết</h3>
+        <ul>
+          <li>Dự án bạn đang làm là gì</li>
+          <li>Sếp / khách hàng muốn gì</li>
+          <li>Bối cảnh xung quanh câu hỏi</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3>AI <span class="v">chỉ</span> biết</h3>
+        <ul>
+          <li>Đúng những gì bạn đưa vào</li>
+          <li>Không hơn, không kém một chữ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:16px">
+      Chất lượng đầu ra phụ thuộc <b>gần hết</b> vào chất lượng đầu vào. Thiếu thông tin ⇒ AI đoán ⇒ bạn mất công hỏi đi hỏi lại.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ BA VIỆC ══════════ -->
+
+<section class="slide">
+  <div class="tag">Bản đồ · Ba việc</div>
+  <div class="b">
+    <h2>Chuẩn bị đầu vào có ba việc</h2>
+    <p class="sub" style="margin-bottom:14px">Nghe thì nhiều, nhưng làm quen rồi chỉ mất một hai phút mỗi lần.</p>
+    <div class="c3">
+      <div class="card g" style="border-top-width:6px"><h3>1 · Đưa ĐỦ</h3>
+        <p style="margin-top:6px">Cho AI đủ thông tin để không phải đoán: mục tiêu, ngữ cảnh, dữ liệu, đối tượng đọc.</p>
+      </div>
+      <div class="card y" style="border-top-width:6px"><h3>2 · Lọc THỪA</h3>
+        <p style="margin-top:6px">Chỉ đưa đúng phần liên quan. Đừng dán nguyên tài liệu — AI bị loãng, mà bạn lộ đồ.</p>
+      </div>
+      <div class="card r" style="border-top-width:6px"><h3>3 · Ẩn NHẠY CẢM</h3>
+        <p style="margin-top:6px">Dữ liệu thật — tên người, số căn cước, khách hàng — ẩn đi trước khi đưa.</p>
+      </div>
+    </div>
+    <div class="ok" style="margin-top:16px">
+      Đủ để AI không phải <b>đoán</b> · lọc để AI không bị <b>loãng</b> · ẩn để dữ liệu thật được <b>an toàn</b>.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ ĐƯA ĐỦ ══════════ -->
+
+<section class="slide">
+  <div class="tag">Việc 1 · Đưa đủ</div>
+  <div class="b">
+    <h2>Trước khi hỏi, tự hỏi: AI cần biết gì để làm được việc này?</h2>
+    <p class="sub" style="margin-bottom:8px">Thường là <b>bốn thứ</b>. Thiếu một trong bốn, câu trả lời sẽ chung chung.</p>
+    <table style="margin-top:6px">
+      <tr><th style="width:22%">Cần đưa</th><th style="width:40%">Nghĩa là gì</th><th>Nếu thiếu</th></tr>
+      <tr><td><b>1. Mục tiêu</b></td>
+          <td>Bạn muốn đạt điều gì sau câu trả lời này.</td>
+          <td>AI làm chung chung, không đúng đích bạn cần.</td></tr>
+      <tr><td><b>2. Ngữ cảnh</b></td>
+          <td>Bối cảnh xung quanh: dự án nào, tình huống gì, đã có gì trước đó.</td>
+          <td>AI trả lời như cho người lạ, lệch bối cảnh.</td></tr>
+      <tr><td><b>3. Dữ liệu cần</b></td>
+          <td>Số liệu, đoạn văn, ví dụ cụ thể để AI dựa vào.</td>
+          <td>AI bịa hoặc nói chung chung, không dùng được.</td></tr>
+      <tr><td><b>4. Đối tượng đọc</b></td>
+          <td>Ai sẽ đọc kết quả: sếp, khách hàng, đồng nghiệp kỹ thuật…</td>
+          <td>Giọng và độ sâu sai — phải viết lại từ đầu.</td></tr>
+    </table>
+    <div class="note" style="margin-top:12px">
+      Mẹo: đọc lại câu hỏi của mình, gạch chân xem có đủ bốn thứ này chưa — trước khi bấm gửi.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ LỌC THỪA ══════════ -->
+
+<section class="slide">
+  <div class="tag">Việc 2 · Lọc thừa</div>
+  <div class="b">
+    <h2>Đưa <u>nhiều</u> không phải là đưa <u>tốt</u></h2>
+    <p class="sub" style="margin-bottom:12px">Nhiều người dán nguyên cả tài liệu 50 trang vào rồi hỏi một câu nhỏ. Làm vậy hại hai đường.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3><span class="x">✗</span> Dán cả tài liệu</h3>
+        <ul>
+          <li><b>AI bị loãng</b> — câu trả lời kém tập trung</li>
+          <li><b>Lộ đồ</b> — vô tình đưa ra ngoài cả phần không cần đưa</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Chỉ dán đúng đoạn</h3>
+        <ul>
+          <li>AI tập trung vào đúng phần liên quan</li>
+          <li>Không có gì thừa rời khỏi máy bạn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:16px">
+      Dán nguyên tài liệu 50 trang = vừa hỏi kém, vừa <b>rò rỉ dữ liệu</b> ở những trang bạn còn chẳng nhớ là có. <b>Đưa đúng chỗ mới là đưa tốt.</b>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ RÀNG BUỘC ══════════ -->
+
+<section class="slide">
+  <div class="tag">Việc 2b · Nêu ràng buộc</div>
+  <div class="b">
+    <h2>Cái gì bạn không nói, AI tự chọn — và thường không trúng ý</h2>
+    <p class="sub" style="margin-bottom:8px">Nêu rõ ràng buộc thì AI sẽ tôn trọng. Bốn thứ nên nói:</p>
+    <table style="margin-top:6px">
+      <tr><th style="width:22%">Ràng buộc</th><th style="width:34%">Hỏi mình</th><th>Ví dụ nói với AI</th></tr>
+      <tr><td><b>Độ dài</b></td><td>Dài hay ngắn?</td><td>“Tối đa 5 gạch đầu dòng.”</td></tr>
+      <tr><td><b>Giọng điệu</b></td><td>Trang trọng hay thân mật?</td><td>“Giọng trang trọng, gửi khách hàng.”</td></tr>
+      <tr><td><b>Định dạng</b></td><td>Gạch đầu dòng, đoạn văn, hay bảng?</td><td>“Trả về dạng bảng 3 cột.”</td></tr>
+      <tr><td><b>Điều được / không</b></td><td>Có gì tuyệt đối không được làm?</td><td>“Không bịa số liệu; thiếu thì hỏi lại.”</td></tr>
+    </table>
+    <div class="ok" style="margin-top:12px">
+      AI tôn trọng ràng buộc bạn <b>nói rõ</b>. Nói càng rõ, càng ít phải sửa lại kết quả.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ ẨN NHẠY CẢM ══════════ -->
+
+<section class="slide">
+  <div class="tag">Việc 3 · Nối với Buổi 1 · An toàn</div>
+  <div class="b">
+    <h2>Có dữ liệu nhạy cảm? Ẩn nó <u>trước khi</u> đưa</h2>
+    <p class="sub" style="margin-bottom:10px">Tên người, số căn cước, tên khách hàng, dữ liệu thật — thay bằng <b>nhãn giữ nguyên cấu trúc</b>. AI vẫn hiểu và làm việc bình thường, mà dữ liệu thật không ra ngoài.</p>
+    <table style="margin-top:4px">
+      <tr><th style="width:50%">Trước — dữ liệu thật <span class="x">✗</span></th><th>Sau — đã ẩn <span class="v">✓</span></th></tr>
+      <tr><td><span class="mono" style="display:inline;padding:1px 5px">Nguyễn Văn A</span></td><td><span class="mono" style="display:inline;padding:1px 5px">[TÊN_1]</span></td></tr>
+      <tr><td><span class="mono" style="display:inline;padding:1px 5px">CMND 0123 4567 8910</span></td><td><span class="mono" style="display:inline;padding:1px 5px">[CMND_1]</span></td></tr>
+      <tr><td><span class="mono" style="display:inline;padding:1px 5px">Công ty XYZ, hợp đồng 2 tỷ</span></td><td><span class="mono" style="display:inline;padding:1px 5px">[KHÁCH_1], [SỐ_TIỀN_1]</span></td></tr>
+    </table>
+    <div class="warn" style="margin-top:14px">
+      Đừng che tay từng chỗ — dễ sót. Dùng <b>Tìm và thay thế (Ctrl+H)</b> để che hàng loạt.
+    </div>
+    <p style="margin-top:8px;font-size:15px;color:var(--muted)">Nối tiếp Buổi 1: “Không nhập thông tin bí mật hoặc thông tin cá nhân vào dịch vụ AI.”</p>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ TEMPLATE ══════════ -->
+
+<section class="slide">
+  <div class="tag">Gộp lại · Mẫu điền</div>
+  <div class="b">
+    <h2>Mẫu chuẩn bị input — điền xong là đầu vào đã sạch và đủ</h2>
+    <p class="sub" style="margin-bottom:10px">Ba việc — đưa đủ, lọc thừa, ẩn nhạy cảm — gói vào một mẫu nhỏ. Điền một hai phút, phần còn lại AI làm tốt hơn bạn tưởng.</p>
+    <div class="mono" style="line-height:1.9">
+      <b>MỤC TIÊU:</b> tôi muốn AI làm gì, để đạt điều gì<br>
+      <b>ĐỐI TƯỢNG ĐỌC:</b> ai sẽ đọc kết quả này<br>
+      <b>DỮ LIỆU:</b> chỉ đoạn liên quan — <b>đã ẩn nhạy cảm chưa?</b> [ ]<br>
+      <b>RÀNG BUỘC:</b> độ dài · giọng điệu · định dạng · điều không được làm
+    </div>
+    <div class="c3" style="margin-top:14px">
+      <div class="card g"><h3><span class="v">✓</span> Đủ</h3><p>Đủ 4 thứ AI cần</p></div>
+      <div class="card y"><h3><span class="v">✓</span> Gọn</h3><p>Chỉ phần liên quan</p></div>
+      <div class="card r"><h3><span class="v">✓</span> Sạch</h3><p>Đã ẩn dữ liệu thật</p></div>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CHỐT ══════════ -->
+
+<section class="slide s">
+  <div class="sub">Chốt lại · AI2</div>
+  <h1>Đầu vào sạch và đủ<br>→ đầu ra tốt.</h1>
+  <div class="b" style="flex:none;margin-top:18px">
+    <ul style="list-style:none;padding:0">
+      <li style="font-size:21px;margin:8px 0"><b>Đưa đủ</b> — để AI không phải đoán</li>
+      <li style="font-size:21px;margin:8px 0"><b>Lọc thừa</b> — để AI không bị loãng</li>
+      <li style="font-size:21px;margin:8px 0"><b>Ẩn nhạy cảm</b> — để dữ liệu thật an toàn</li>
+    </ul>
+    <p class="big" style="margin-top:16px;color:rgba(255,255,255,.95)">Bài cuối: ghép tất cả thành một <u>câu lệnh hoàn chỉnh</u> — cách viết prompt để AI làm đúng ý ngay từ lần đầu.</p>
+  </div>
+  <div class="n"></div>
+</section>
+

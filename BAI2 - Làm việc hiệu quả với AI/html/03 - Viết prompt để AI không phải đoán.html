@@ -1,0 +1,274 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<style>@page{size:338mm 190mm;margin:0}</style>
+
+<!-- ══════════ BUỔI 2 · AI3 — VIẾT PROMPT ══════════ -->
+
+<!-- Slide 1 — Bìa -->
+<section class="slide t">
+  <div class="sub">Buổi 2 · AI3 — Thiết kế prompt · Bài cuối của buổi</div>
+  <h1>Viết prompt để AI<br>không phải đoán</h1>
+  <p style="margin-top:24px;font-size:19px;opacity:.95">Đã chọn đúng việc (AI1), đã chuẩn bị đầu vào sạch (AI2).<br>Bài này ghép tất cả lại thành <b>một câu lệnh</b> — thứ ta hay gọi là prompt.</p>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 2 — Định nghĩa prompt tốt -->
+<section class="slide">
+  <div class="tag">AI3 · Định nghĩa</div>
+  <div class="b">
+    <h2>Prompt tốt không phải là prompt dài</h2>
+    <p class="sub" style="margin-bottom:14px">Nhiều người tưởng viết prompt giỏi là dùng từ hoa mỹ, câu thật dài. Không phải.</p>
+    <div style="text-align:center;margin:10px 0">
+      <p class="huge" style="color:var(--luv)">Prompt tốt = đủ thông tin để AI không phải đoán bất cứ điều gì quan trọng.</p>
+    </div>
+    <div class="c2" style="margin-top:16px">
+      <div class="card r"><h3><span class="x">✗</span> Chỗ AI phải đoán</h3><p>là chỗ nó có thể đoán sai. Mỗi lần đoán sai, bạn phải viết lại kết quả.</p></div>
+      <div class="card g"><h3><span class="v">✓</span> Chỗ bạn nói rõ</h3><p>là chỗ AI làm đúng ngay lần đầu. Prompt kín = ít phải sửa.</p></div>
+    </div>
+    <div class="note" style="margin-top:14px">Cả bài này chỉ xoay quanh <b>một câu hỏi duy nhất</b>: <b>“AI sẽ phải tự đoán những gì?”</b> — và làm sao để nó không còn phải đoán.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 3 — Prompt tệ -->
+<section class="slide">
+  <div class="tag">AI3 · Phản ví dụ</div>
+  <div class="b">
+    <h2>“Viết email cho khách” — bốn chữ, AI phải đoán mọi thứ</h2>
+    <div class="c2" style="margin-top:8px">
+      <div class="card r">
+        <h3>Prompt tệ</h3>
+        <div class="mono">Viết email cho khách.</div>
+        <p style="margin-top:10px;font-size:15px;color:var(--muted)">Bốn chữ. Nghe thì gọn, nhưng gần như không nói gì.</p>
+      </div>
+      <div class="card">
+        <h3>Những thứ AI buộc phải đoán</h3>
+        <ul>
+          <li>Khách <b>nào</b>? Về <b>việc gì</b>?</li>
+          <li>Giọng <b>trang trọng</b> hay <b>thân mật</b>?</li>
+          <li>Email <b>dài</b> hay <b>ngắn</b>?</li>
+          <li>Ký tên <b>ai</b>? Có tiêu đề không?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      AI sẽ đoán, và cho ra một email <b>chung chung</b> mà bạn phải viết lại gần hết. Tưởng tiết kiệm thời gian — <b>hoá ra mất thêm</b>.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 4 — 5 thành phần prompt -->
+<section class="slide">
+  <div class="tag">AI3 · Khung</div>
+  <div class="b">
+    <h2>5 thành phần của một prompt đủ thông tin</h2>
+    <p class="sub" style="margin-bottom:10px">Không việc nào cũng cần cả năm — tuỳ việc mà dùng. Nhưng đây là danh sách để rà.</p>
+    <table style="margin-top:4px">
+      <tr><th style="width:20%">Thành phần</th><th style="width:44%">Trả lời câu hỏi</th><th>Ví dụ ngắn</th></tr>
+      <tr><td><b>1. Mục tiêu</b></td>
+          <td>Bạn muốn <b>đạt được gì</b>? Kết quả cuối là gì?</td>
+          <td>“Xin lùi hạn giao hàng 2 ngày mà vẫn giữ quan hệ tốt.”</td></tr>
+      <tr><td><b>2. Ngữ cảnh / Dữ liệu</b></td>
+          <td>Bối cảnh và thông tin cụ thể — <b>đã ẩn phần nhạy cảm</b>.</td>
+          <td>“Khách [KHÁCH_1], đơn hàng chậm do thiếu linh kiện.”</td></tr>
+      <tr><td><b>3. Phạm vi &amp; Ràng buộc</b></td>
+          <td>Làm gì, <b>không làm gì</b>, dài ngắn ra sao.</td>
+          <td>“Nhận trách nhiệm, không xin lỗi lê thê. ~150 chữ.”</td></tr>
+      <tr><td><b>4. Định dạng đầu ra</b></td>
+          <td>Gạch đầu dòng, đoạn văn, hay bảng?</td>
+          <td>“Trả về phần tiêu đề và phần thân riêng.”</td></tr>
+      <tr><td><b>5. Vai trò</b> <small>(nếu hữu ích)</small></td>
+          <td>Cho AI <b>đóng một vai</b> để chỉnh giọng và góc nhìn.</td>
+          <td>“Đóng vai trợ lý của tôi.” / “…một biên tập viên khó tính.”</td></tr>
+    </table>
+    <div class="ok" style="margin-top:12px">Mẹo nhớ: <b>Mục tiêu → Ngữ cảnh → Ràng buộc → Định dạng → Vai trò.</b> Rà đủ 5 ô, prompt tự khắc kín.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 5 — Prompt dở ↔ tốt -->
+<section class="slide">
+  <div class="tag">AI3 · Cùng một việc</div>
+  <div class="b">
+    <h2>Cùng việc email đó — viết lại cho đủ 5 thành phần</h2>
+    <div class="c2" style="margin-top:8px">
+      <div class="card r">
+        <h3><span class="x">✗</span> Prompt DỞ</h3>
+        <div class="mono">Viết email cho khách.</div>
+        <p style="margin-top:10px;font-size:15px">AI đoán → email chung chung → bạn viết lại.</p>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Prompt TỐT</h3>
+        <div class="mono">Đóng vai trợ lý của tôi. Viết email xin lùi hạn giao hàng 2 ngày, gửi cho khách [KHÁCH_1]. Giọng trang trọng, nhận trách nhiệm nhưng không xin lỗi lê thê. Khoảng 150 chữ. Trả về phần tiêu đề và phần thân riêng.</div>
+      </div>
+    </div>
+    <div class="c3" style="margin-top:12px">
+      <div class="card y"><h3>Vai trò + Mục tiêu</h3><p style="font-size:14px">“Đóng vai trợ lý” · “xin lùi hạn 2 ngày”.</p></div>
+      <div class="card y"><h3>Ngữ cảnh + Ràng buộc</h3><p style="font-size:14px">“[KHÁCH_1]” · “trang trọng, ~150 chữ”.</p></div>
+      <div class="card y"><h3>Định dạng</h3><p style="font-size:14px">“tiêu đề và thân riêng”.</p></div>
+    </div>
+    <div class="ok" style="margin-top:12px">Bây giờ AI gần như <b>không còn gì phải đoán</b> — kết quả dùng được ngay, hoặc gần như ngay.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 6 — Dặn AI hỏi lại -->
+<section class="slide">
+  <div class="tag">AI3 · Câu thần chú</div>
+  <div class="b">
+    <h2>Dặn AI hỏi lại nếu thiếu thông tin</h2>
+    <p class="sub" style="margin-bottom:12px">Với những việc quan trọng, thêm đúng một câu vào cuối prompt.</p>
+    <div class="q">
+      “<b>Nếu bạn thiếu thông tin gì để làm tốt, hãy hỏi tôi trước khi bắt đầu.</b>”
+      <span class="src">Câu nên gắn vào cuối mọi prompt cho việc quan trọng</span>
+    </div>
+    <div class="c2" style="margin-top:16px">
+      <div class="card r"><h3><span class="x">✗</span> Không có câu này</h3><p>AI <b>âm thầm đoán</b> chỗ nó chưa rõ rồi làm luôn — bạn chỉ phát hiện khi đọc kết quả sai.</p></div>
+      <div class="card g"><h3><span class="v">✓</span> Có câu này</h3><p>AI <b>hỏi lại đúng chỗ</b> nó chưa rõ. Chính câu hỏi của nó giúp bạn nhận ra mình đã quên đưa gì.</p></div>
+    </div>
+    <div class="note" style="margin-top:14px">Câu này <b>lật ngược thế cờ</b>: thay vì bạn phải đoán trước mọi thứ AI cần, để AI chỉ ra thứ nó còn thiếu.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 7 — Tự kiểm: AI sẽ phải đoán gì? -->
+<section class="slide">
+  <div class="tag">AI3 · Kỹ năng quan trọng nhất</div>
+  <div class="b">
+    <h2>Tự kiểm: “Ở đây, AI sẽ phải đoán những gì?”</h2>
+    <p class="sub" style="margin-bottom:10px">Viết xong prompt, đọc lại một lượt và tự hỏi đúng câu này. Mỗi chỗ AI phải đoán → điền vào bảng.</p>
+    <table style="margin-top:4px">
+      <tr><th style="width:34%">AI phải đoán gì?</th><th style="width:33%">Thuộc thành phần nào?</th><th>Bổ sung gì?</th></tr>
+      <tr><td>Gửi cho khách nào?</td><td>2 · Ngữ cảnh</td><td>Thêm “[KHÁCH_1]”.</td></tr>
+      <tr><td>Giọng thế nào?</td><td>3 · Ràng buộc</td><td>“Trang trọng, nhận trách nhiệm.”</td></tr>
+      <tr><td>Dài bao nhiêu?</td><td>3 · Ràng buộc</td><td>“Khoảng 150 chữ.”</td></tr>
+      <tr><td>Trình bày ra sao?</td><td>4 · Định dạng</td><td>“Tiêu đề và thân riêng.”</td></tr>
+    </table>
+    <div class="ok" style="margin-top:12px">Làm <b>2–3 vòng</b> là prompt của bạn kín. Đây chính là <b>bài thực hành bạn sẽ nộp</b> — bản tự kiểm + prompt hoàn chỉnh.</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 8 — Vì sao tự kiểm là kỹ năng gốc -->
+<section class="slide">
+  <div class="tag">AI3 · Vì sao quan trọng</div>
+  <div class="b">
+    <h2>Tại sao tự kiểm là kỹ năng gốc, không phải mẹo vặt</h2>
+    <div class="c3" style="margin-top:10px">
+      <div class="card g"><h3>Áp dụng cho mọi việc</h3><p>Không chỉ email. Viết code, tóm tắt, dịch, lên kế hoạch — việc nào cũng hỏi được “AI phải đoán gì?”.</p></div>
+      <div class="card g"><h3>Không lệ thuộc công cụ</h3><p>Đổi sang AI khác, model mới — khung 5 thành phần và câu tự kiểm vẫn dùng nguyên.</p></div>
+      <div class="card g"><h3>Bắt lỗi trước khi AI làm</h3><p>Phát hiện chỗ thiếu <b>khi đang viết prompt</b>, rẻ hơn nhiều so với phát hiện khi đọc kết quả sai.</p></div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      Cạm bẫy thường gặp: prompt <b>nghe rất rõ với bạn</b> vì bạn biết ngữ cảnh trong đầu — nhưng AI thì không. Tự kiểm là cách buộc mình <b>viết ra những gì đang ngầm hiểu</b>.
+    </div>
+    <div class="note" style="margin-top:12px">Đọc lại prompt như một người lạ vừa nhận việc: người đó có làm đúng ngay không, hay sẽ phải hỏi lại?</div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 9 — Hồ sơ dùng AI -->
+<section class="slide">
+  <div class="tag">AI3 · Ghép cả buổi</div>
+  <div class="b">
+    <h2>Sản phẩm nộp: một “hồ sơ dùng AI” cho việc thật</h2>
+    <p class="sub" style="margin-bottom:12px">Ghép ba bài của Buổi 2 lại, bạn có một bộ hoàn chỉnh cho một công việc có thật của mình.</p>
+    <div class="c2">
+      <div class="card"><h3>1 · Phiếu kế hoạch <small>(AI1)</small></h3><p>Chọn đúng việc để giao cho AI, và vì sao.</p></div>
+      <div class="card"><h3>2 · Input đã chuẩn bị <small>(AI2)</small></h3><p>Đầu vào đã gom đủ và <b>đã ẩn phần nhạy cảm</b>.</p></div>
+      <div class="card"><h3>3 · Checklist tự kiểm <small>(AI3)</small></h3><p>Bảng “AI phải đoán gì → bổ sung gì”.</p></div>
+      <div class="card"><h3>4 · Prompt hoàn chỉnh <small>(AI3)</small></h3><p>Câu lệnh cuối, đủ 5 thành phần, AI không phải đoán.</p></div>
+    </div>
+    <div class="ok" style="margin-top:14px">
+      Bài nộp được <b>chấm theo tiêu chí</b>, có <b>nhận xét cho từng phần</b> — để bạn biết mình mạnh yếu ở đâu, chứ không chỉ đỗ hay trượt.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- Slide 10 — Chốt -->
+<section class="slide s">
+  <div class="sub">Buổi 2 · Chốt</div>
+  <h1>Prompt tốt = AI<br>không phải đoán</h1>
+  <div class="b" style="flex:0;margin-top:20px">
+    <p style="font-size:20px;opacity:.95">Cả Buổi 2 gói trong ba câu:</p>
+    <p class="big" style="color:#fff;margin-top:10px">1. Giao đúng việc. &nbsp; 2. Chuẩn bị đầu vào sạch và đủ. &nbsp; 3. Viết prompt để AI không phải đoán.</p>
+    <p style="font-size:18px;opacity:.92;margin-top:14px">Ba kỹ năng này biến AI từ công cụ trả lời chung chung thành một <b>trợ lý thật sự</b> giúp được việc của bạn. Giờ thì bắt tay vào bài thực hành.</p>
+  </div>
+  <div class="n"></div>
+</section>
+

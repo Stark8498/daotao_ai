@@ -1,0 +1,301 @@
+<meta charset="utf-8">
+<title>Bài 1 — Dùng AI an toàn tại Luvina</title>
+<style>
+:root{
+  --luv:#C8102E;--ink:#16181d;--muted:#5c6572;--line:#e4e7ee;--card:#fff;
+  --ok:#0f9d6b;--okbg:#e8f8f1;--warn:#d98a00;--warnbg:#fdf4e4;
+  --dang:#d8442f;--dangbg:#fdeceb;--q:#2f52b0;--qbg:#eef2fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{counter-reset:s;background:#20242c;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+.slide{position:relative;background:var(--card);max-width:1280px;width:100%;aspect-ratio:16/9;
+  margin:22px auto;padding:48px 60px;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide.t{background:linear-gradient(120deg,#9d0c24,#C8102E 55%,#e0313f);color:#fff;justify-content:center}
+.slide.s{background:linear-gradient(115deg,#C8102E,#e0313f);color:#fff;justify-content:center}
+.slide{counter-increment:s}
+.n::after{content:counter(s)}
+.n{position:absolute;right:24px;bottom:16px;font-size:12px;color:#aab}
+.slide.t .n,.slide.s .n{color:rgba(255,255,255,.5)}
+.tag{position:absolute;left:60px;top:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--luv)}
+h1{font-size:50px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
+h3{font-size:18px;font-weight:750;margin-bottom:6px}
+.sub{font-size:17px;color:var(--muted);margin-bottom:18px}
+.slide.t .sub,.slide.s .sub{color:rgba(255,255,255,.9)}
+.b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+p{font-size:19px;line-height:1.5}
+ul{padding-left:22px}li{font-size:18px;line-height:1.55;margin:6px 0}
+.big{font-size:26px;font-weight:750;line-height:1.3}
+.huge{font-size:38px;font-weight:800;line-height:1.15}
+.q{background:var(--qbg);border-left:5px solid var(--q);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;line-height:1.5;color:#1f3566}
+.q .src{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--q)}
+.warn{background:var(--dangbg);border-left:5px solid var(--dang);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#8c2318}
+.ok{background:var(--okbg);border-left:5px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;font-size:18px;color:#0a6448}
+.note{background:var(--warnbg);border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;font-size:16px;color:#7a4f00}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.g{border-top:5px solid var(--ok)}.card.y{border-top:5px solid var(--warn)}.card.r{border-top:5px solid var(--dang)}
+.card h3{font-size:16px}.card li{font-size:15px;margin:4px 0}.card p{font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{background:#f0f3fa;font-weight:750;font-size:13.5px;color:#3a4560}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px}
+.p-doc{background:#eef2fd;color:#2f52b0;border:1px solid #cfdcfa}
+.p-int{background:#f3eafe;color:#6b46c1;border:1px solid #ddd0fa}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;background:#fff;padding:11px 13px;border-radius:8px;border:1px solid var(--line)}
+.foot{position:absolute;left:60px;bottom:16px;font-size:11.5px;color:#9aa3b2}
+.x{color:var(--dang);font-weight:800}.v{color:var(--ok);font-weight:800}
+
+/* ---- Màn hình hẹp: bỏ ràng buộc 16:9, cho slide co theo nội dung ----
+   Deck này thiết kế để CHIẾU (16:9 cố định). Khi nhúng vào trang bài học và
+   xem trên điện thoại, khung 16:9 ép nội dung co lại tới mức không đọc nổi.
+   Ở đây đổi sang dòng chảy tự nhiên: cao bao nhiêu tuỳ nội dung. */
+@media (max-width:900px){
+  body{background:#f2f4f8}
+  .slide{aspect-ratio:auto;min-height:auto;padding:26px 18px;margin:12px auto;
+         box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:12px;overflow:visible}
+  .slide.t,.slide.s{padding:44px 18px}
+  .b{justify-content:flex-start;gap:10px}
+  h1{font-size:30px}h2{font-size:21px}h3{font-size:15px}
+  .huge{font-size:24px}.big{font-size:18px}
+  p,li{font-size:15px}
+  .tag{position:static;margin-bottom:10px}
+  .n,.foot{position:static;margin-top:14px;display:block}
+  .c2,.c3{grid-template-columns:1fr}
+  /* Bảng: cho cuộn ngang trong khung riêng, không đẩy cả trang lệch */
+  table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  table td,table th{white-space:normal;min-width:130px}
+  .mono{font-size:12px;overflow-x:auto}
+}
+@page{size:338mm 190mm;margin:0}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always;max-width:none;width:338mm;height:190mm;aspect-ratio:auto}.slide:last-child{page-break-after:auto}}
+</style>
+
+<style>@page{size:338mm 190mm;margin:0}</style>
+
+<!-- ══════════ BÌA ══════════ -->
+
+<section class="slide t">
+  <div class="tag" style="color:rgba(255,255,255,.85)">Buổi 2 · AI5</div>
+  <h1>Kiểm chứng kết quả AI<br>trước khi dùng</h1>
+  <p class="sub" style="margin-top:16px;font-size:20px">AI nói sai vẫn rất tự tin. Câu bịa trông y hệt câu thật —<br>chỉ có đối chiếu nguồn mới phân biệt được.</p>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ VÌ SAO ══════════ -->
+
+<section class="slide">
+  <div class="tag">AI5 · Năng lực an toàn cốt lõi</div>
+  <div class="b">
+    <h2>Kỹ năng này không phải để nghi ngờ AI — mà để dùng AI an toàn</h2>
+    <p class="sub" style="margin-bottom:14px">AI có một đặc tính nguy hiểm: nó có thể sai mà vẫn nói chắc như đúng rồi. Nó bịa ra một con số, một điều luật, một hàm không tồn tại — bằng giọng điệu y hệt lúc nói đúng.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3>Vấn đề</h3>
+        <p>Bạn không phân biệt được câu đúng và câu bịa <b>bằng cách đọc</b>. Cả hai đọc lên đều trơn tru, tự tin như nhau.</p>
+      </div>
+      <div class="card g">
+        <h3>Cách xử lý</h3>
+        <p>Luôn <b>kiểm chứng</b> trước khi đưa kết quả AI vào việc thật. Một bước ngắn, nhưng là ranh giới an toàn.</p>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:16px">
+      <b>AI5 cùng với AI7 là hai "hard floor" của khung năng lực.</b> Dưới ngưỡng ⇒ bị đánh dấu rủi ro, không năng lực nào khác bù lại được. Đây là lý do bài này quan trọng hơn vẻ ngoài ngắn gọn của nó.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ HALLUCINATION ══════════ -->
+
+<section class="slide">
+  <div class="tag">Hiện tượng</div>
+  <div class="b">
+    <h2>Hallucination — AI sai mà vẫn tự tin</h2>
+    <div class="warn" style="margin:6px 0 14px">
+      <b>Hallucination</b> là hiện tượng AI tự tin bịa ra nội dung không có căn cứ. Nó <b>không cố lừa bạn</b> — bản chất AI là máy đoán chữ tiếp theo. Khi không biết, nó vẫn đoán ra một câu nghe hợp lý.
+    </div>
+    <div class="c2">
+      <div class="card">
+        <h3>Vì sao AI bịa</h3>
+        <ul>
+          <li>Nó đoán từ tiếp theo dựa trên xác suất, <b>không tra cứu</b> một cơ sở dữ liệu sự thật.</li>
+          <li>Câu "không chắc" và câu "chắc chắn" với nó <b>trông giống nhau</b> — nó không có cảm giác nghi ngờ.</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3>Chỗ chết người</h3>
+        <p>Câu bịa và câu thật <b>trông y hệt nhau</b>. Cùng văn phong, cùng độ tự tin, cùng bố cục.</p>
+        <p style="margin-top:8px" class="x">✗ Không thể phát hiện bằng cách đọc.</p>
+        <p style="margin-top:6px" class="v">✓ Chỉ phát hiện bằng cách đối chiếu.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">
+      Mặc định đúng: <b>một kết quả AI chưa đối chiếu = chưa tin được</b>, dù nó nghe thuyết phục đến đâu.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ KIỂM CHỨNG LÀ GÌ ══════════ -->
+
+<section class="slide">
+  <div class="tag">Định nghĩa</div>
+  <div class="b">
+    <h2>Kiểm chứng = đối chiếu với một căn cứ đáng tin <u>có sẵn</u></h2>
+    <p style="margin:6px 0 14px;font-size:19px">Kiểm chứng nghĩa là so kết quả AI với một nguồn thật — <b>không phải hỏi lại chính AI</b>. Nguồn thật mới là trọng tài.</p>
+    <div class="c2">
+      <div class="card g">
+        <h3>Căn cứ đáng tin là gì?</h3>
+        <ul>
+          <li><b>Yêu cầu công việc</b> — REQ, spec, đầu bài</li>
+          <li><b>Quy định công ty</b> — văn bản nội bộ chính thức</li>
+          <li><b>Tài liệu chuẩn</b> — docs của thư viện, API</li>
+          <li><b>Số liệu hệ thống thật</b> — DB, báo cáo gốc</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Kiểm bằng cách nào?</h3>
+        <ul>
+          <li>AI nói mức giảm trừ là bao nhiêu → <b>mở văn bản chính thức ra dò</b>.</li>
+          <li>AI viết một hàm → <b>chạy thử</b>, xem kết quả thật.</li>
+          <li>AI trích một điều luật → <b>tra số hiệu văn bản</b> tại nguồn gốc.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ok" style="margin-top:14px">
+      Nguyên tắc gốc: <b>trọng tài là nguồn thật, không phải AI.</b> AI đưa ra giả thuyết; bạn đưa nó ra đối chứng với thực tế.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ ĐỪNG HỎI LẠI CHÍNH AI ══════════ -->
+
+<section class="slide">
+  <div class="tag">Sai lầm phổ biến nhất</div>
+  <div class="b">
+    <h2>Đừng hỏi lại chính AI để kiểm AI</h2>
+    <p style="margin:6px 0 14px;font-size:19px">Thấy nghi ngờ thì hỏi lại AI <i>"cái này đúng không?"</i> — đây là sai lầm rất phổ biến. AI gần như luôn trả lời <b>"đúng, tôi chắc chắn"</b>, vì nó <b>chiều theo bạn</b>, không phải vì nó đã kiểm.</p>
+    <div class="c2">
+      <div class="card r">
+        <h3><span class="x">✗</span> Vòng lặp trong cùng một cái đầu</h3>
+        <p>Hỏi AI để kiểm AI là đi lòng vòng trong <b>cùng một cái đầu có thể đang sai</b>. Nó tự khen mình. Không có thông tin mới nào được đưa vào.</p>
+        <div class="mono" style="margin-top:10px">Bạn: "Số này đúng chứ?"
+AI: "Vâng, hoàn toàn chính xác."
+→ vẫn là con số bịa lúc nãy.</div>
+      </div>
+      <div class="card g">
+        <h3><span class="v">✓</span> Bước ra một nguồn độc lập</h3>
+        <p>Muốn kiểm thật, phải <b>bước ra ngoài</b>: một nguồn không phải AI, không do AI tạo ra.</p>
+        <ul style="margin-top:8px">
+          <li>Mở văn bản gốc</li>
+          <li>Chạy thử code</li>
+          <li>Hỏi người có thẩm quyền</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:14px">
+      "AI xác nhận AI" nghe như đã kiểm, nhưng <b>giá trị bằng không</b>. Độ độc lập của nguồn mới quyết định.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ BA CHỖ HAY SAI ══════════ -->
+
+<section class="slide">
+  <div class="tag">Ưu tiên kiểm</div>
+  <div class="b">
+    <h2>Ba chỗ AI hay sai nhất — mặc định chưa tin, phải dò tới nguồn</h2>
+    <table style="margin-top:8px">
+      <tr><th style="width:22%">Loại nội dung</th><th style="width:40%">Ví dụ hay gặp</th><th>Cách kiểm</th></tr>
+      <tr>
+        <td><b>1. Con số</b></td>
+        <td>Số tiền, tỉ lệ, ngày tháng, mức giảm trừ, hạn mức, phiên bản.</td>
+        <td>Dò lại tại <b>văn bản / hệ thống gốc</b>. Tự tính lại nếu là phép tính.</td>
+      </tr>
+      <tr>
+        <td><b>2. Tên riêng / điều luật</b></td>
+        <td>Tên hàm, tên API, số hiệu văn bản, số điều khoản, tên sản phẩm, phiên bản.</td>
+        <td>Tra <b>tài liệu chính thức / docs</b>. Tên hàm không có trong docs = AI bịa.</td>
+      </tr>
+      <tr>
+        <td><b>3. Trích dẫn / nguồn</b></td>
+        <td>Đường link, tên sách, tên bài báo, tên tác giả, số trang. AI <b>rất hay bịa</b> nguồn không tồn tại.</td>
+        <td><b>Mở link ra xem</b>. Không mở được, hoặc nội dung không khớp = nguồn giả.</td>
+      </tr>
+    </table>
+    <div class="warn" style="margin-top:14px">
+      Gặp ba loại này, <b>mặc định là chưa tin</b> — dù câu văn quanh nó nghe rất thuyết phục. Chính chỗ tự tin nhất lại hay là chỗ bịa nhất.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ BẮT GIẢ ĐỊNH NGẦM ══════════ -->
+
+<section class="slide">
+  <div class="tag">Mức nâng cao</div>
+  <div class="b">
+    <h2>Kiểm chứng không chỉ bắt lỗi sai — còn bắt <u>giả định ngầm</u></h2>
+    <p style="margin:6px 0 14px;font-size:19px">Nhiều khi AI trả lời <b>đúng</b>, nhưng dựa trên một giả định mà nó <b>tự đặt ra và không nói cho bạn</b>. Kết quả đúng với điều kiện của nó — nhưng điều kiện đó không phải việc của bạn.</p>
+    <div class="q">
+      Bạn nhờ AI viết công thức tính tổng theo tháng. AI làm đúng — <b>nhưng nó ngầm tưởng cột ngày của bạn theo định dạng <span class="mono" style="display:inline;padding:0 4px">MM/DD/YYYY</span></b>, trong khi file thật của bạn là <span class="mono" style="display:inline;padding:0 4px">DD/MM/YYYY</span>. Công thức chạy, không báo lỗi, nhưng gộp sai tháng.
+      <span class="src">Giả định ngầm: đúng logic, sai điều kiện đầu vào</span>
+    </div>
+    <div class="c2" style="margin-top:14px">
+      <div class="card y">
+        <h3>Hai câu hỏi tự đặt cho mỗi kết quả</h3>
+        <ul>
+          <li>Kết quả này <b>đúng với điều kiện nào?</b></li>
+          <li>Điều kiện đó <b>có khớp việc của mình không?</b></li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3>Cách moi giả định ra</h3>
+        <p>Yêu cầu thẳng: <i>"Liệt kê các giả định anh đã dùng để ra kết quả này."</i> Rồi <b>đối chiếu từng giả định</b> với thực tế — không tin, mà kiểm.</p>
+      </div>
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ QUY TRÌNH ══════════ -->
+
+<section class="slide">
+  <div class="tag">Gộp lại thành thói quen</div>
+  <div class="b">
+    <h2>Bốn bước kiểm chứng trước khi dùng</h2>
+    <p class="sub" style="margin-bottom:14px">Một quy trình ngắn, làm mỗi lần đưa kết quả AI vào việc thật.</p>
+    <div class="c2">
+      <div class="card g"><h3>1 · Khoanh chỗ rủi ro</h3><p>Gạch chân mọi <b>con số, tên riêng/điều luật, trích dẫn/nguồn</b> trong kết quả. Đây là danh sách phải kiểm.</p></div>
+      <div class="card g"><h3>2 · Đối chiếu nguồn độc lập</h3><p>Với mỗi mục, mở <b>nguồn thật</b> — văn bản gốc, docs, hệ thống, chạy thử. <b>Không hỏi lại AI.</b></p></div>
+      <div class="card g"><h3>3 · Soi giả định ngầm</h3><p>Hỏi "đúng với điều kiện nào?" — điều kiện đó có khớp việc của mình không?</p></div>
+      <div class="card g"><h3>4 · Mới đưa vào việc thật</h3><p>Chỉ khi ba bước trên sạch. Chưa kiểm xong = chưa dùng.</p></div>
+    </div>
+    <div class="ok" style="margin-top:14px">
+      <b>Mất vài phút</b>, nhưng biến việc dùng AI an toàn thành thói quen thay vì may rủi. Càng việc quan trọng, càng không được bỏ bước.
+    </div>
+  </div>
+  <div class="n"></div>
+</section>
+
+<!-- ══════════ CHỐT ══════════ -->
+
+<section class="slide s">
+  <div class="sub">AI5 · Chốt lại</div>
+  <h1>Đối chiếu nguồn thật —<br>trước khi dùng.</h1>
+  <div class="b" style="flex:none;margin-top:20px">
+    <ul style="font-size:20px;line-height:1.7">
+      <li><b>AI sai vẫn tự tin</b> — câu bịa trông y như câu thật.</li>
+      <li>Trước khi dùng, <b>đối chiếu với một nguồn đáng tin độc lập</b> — nhất là con số, tên riêng, trích dẫn.</li>
+      <li><b>Đừng hỏi AI để kiểm AI.</b> Trọng tài là nguồn thật.</li>
+    </ul>
+  </div>
+  <p class="sub" style="margin-top:18px;font-size:19px">Kiểm chứng là bước ngắn, nhưng là ranh giới giữa <b>dùng AI giỏi</b> và <b>dùng AI gây họa</b>. Bài cuối: cách nắn lại khi AI làm chưa đúng ý.</p>
+  <div class="n"></div>
+</section>
+
